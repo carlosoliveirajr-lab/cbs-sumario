@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumário Interativo — Regulamento da CBS (Decreto nº 12.955/2026)</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg-card: #ffffff;
+  --bg-page: #f1f5f9;
+  --primary: #1d4ed8;
+  --primary-dark: #1e40af;
+  --primary-light: #dbeafe;
+  --accent: #059669;
+  --accent-light: #d1fae5;
+  --warn: #d97706;
+  --warn-light: #fef3c7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --purple: #7c3aed;
+  --purple-light: #ede9fe;
+  --pink: #db2777;
+  --pink-light: #fce7f3;
+  --teal: #0d9488;
+  --teal-light: #ccfbf1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-page);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* Header */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0d9488 100%);
+  color: white;
+  padding: 36px 24px 28px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -40%; right: -10%;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(255,255,255,.18), transparent 70%);
+  border-radius: 50%;
+}
+.hero-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(255,255,255,.18);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 30px; font-weight: 700; line-height: 1.2; }
+.hero .subtitle { margin: 0; font-size: 15px; opacity: .92; max-width: 820px; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 16px;
+  padding: 10px 18px;
+  background: white;
+  color: var(--primary-dark);
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all .15s;
+  box-shadow: var(--shadow);
+}
+.hero-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+.hero-stats {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.18);
+}
+.stat { display: flex; align-items: baseline; gap: 8px; }
+.stat-num { font-size: 22px; font-weight: 700; }
+.stat-label { font-size: 13px; opacity: .85; }
+
+/* Container */
+.container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+/* Toolbar */
+.toolbar {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex; gap: 10px; flex-wrap: wrap;
+  align-items: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  position: sticky; top: 8px; z-index: 50;
+}
+.search-wrap { flex: 1 1 240px; position: relative; }
+.search-input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--bg-page);
+  transition: all .2s;
+}
+.search-input:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 3px var(--primary-light); }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.btn {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  transition: all .15s;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { background: var(--bg-page); border-color: var(--primary); color: var(--primary); }
+.btn.primary { background: var(--primary); color: white; border-color: var(--primary); }
+.btn.primary:hover { background: var(--primary-dark); color: white; }
+
+/* Filters */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.chip:hover { background: var(--bg-page); }
+.chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 920px) { .layout { grid-template-columns: 1fr; } .sidebar { position: relative !important; top: 0 !important; max-height: none !important; } }
+
+/* Sidebar */
+.sidebar {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+.sidebar h3 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin-bottom: 2px; }
+.toc-list a {
+  display: block;
+  padding: 7px 10px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  border-left: 3px solid transparent;
+  transition: all .15s;
+}
+.toc-list a:hover { background: var(--bg-page); border-left-color: var(--primary); color: var(--primary); }
+.toc-list a.active { background: var(--primary-light); border-left-color: var(--primary); color: var(--primary); font-weight: 600; }
+.toc-num { display: inline-block; width: 22px; font-weight: 700; color: var(--text-muted); }
+
+.banner {
+  background: linear-gradient(135deg, #ecfeff, #ddd6fe);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+  border: 1px solid #c7d2fe;
+  color: #1e1b4b;
+}
+.banner strong { color: var(--primary-dark); }
+
+/* Main content */
+.content { display: grid; gap: 16px; }
+.book-section {
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  scroll-margin-top: 80px;
+}
+.book-section.hidden { display: none; }
+.book-header {
+  padding: 18px 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-left: 5px solid;
+  user-select: none;
+  transition: background .15s;
+}
+.book-header:hover { background: var(--bg-page); }
+.book-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.book-info { flex: 1; min-width: 0; }
+.book-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.book-title { font-size: 17px; font-weight: 700; margin: 2px 0 0; }
+.book-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.book-toggle {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--bg-page);
+  font-size: 12px;
+  transition: transform .25s;
+  flex-shrink: 0;
+}
+.book-section.open .book-toggle { transform: rotate(180deg); }
+.book-body { padding: 0 22px 18px; display: none; }
+.book-section.open .book-body { display: block; }
+
+/* Color variants */
+.book-section[data-color="primary"] .book-header { border-left-color: var(--primary); }
+.book-section[data-color="primary"] .book-icon { background: var(--primary-light); color: var(--primary); }
+.book-section[data-color="accent"] .book-header { border-left-color: var(--accent); }
+.book-section[data-color="accent"] .book-icon { background: var(--accent-light); color: var(--accent); }
+.book-section[data-color="warn"] .book-header { border-left-color: var(--warn); }
+.book-section[data-color="warn"] .book-icon { background: var(--warn-light); color: var(--warn); }
+.book-section[data-color="danger"] .book-header { border-left-color: var(--danger); }
+.book-section[data-color="danger"] .book-icon { background: var(--danger-light); color: var(--danger); }
+.book-section[data-color="purple"] .book-header { border-left-color: var(--purple); }
+.book-section[data-color="purple"] .book-icon { background: var(--purple-light); color: var(--purple); }
+.book-section[data-color="pink"] .book-header { border-left-color: var(--pink); }
+.book-section[data-color="pink"] .book-icon { background: var(--pink-light); color: var(--pink); }
+.book-section[data-color="teal"] .book-header { border-left-color: var(--teal); }
+.book-section[data-color="teal"] .book-icon { background: var(--teal-light); color: var(--teal); }
+
+/* Topic list — agora cada item é um LINK direto para o decreto */
+.topic-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.topic-link {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  background: white;
+  transition: all .15s;
+}
+.topic-link:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  transform: translateX(2px);
+  box-shadow: var(--shadow);
+}
+.topic-link.hidden { display: none; }
+.topic-marker {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 60px; height: 26px;
+  padding: 0 8px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  flex-shrink: 0;
+}
+.topic-info { flex: 1; min-width: 0; }
+.topic-title { font-weight: 600; font-size: 14px; line-height: 1.4; }
+.topic-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+.topic-tag {
+  font-size: 10px; font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .04em;
+  flex-shrink: 0;
+}
+.topic-tag.t-core { background: var(--primary-light); color: var(--primary); border-color: var(--primary-light); }
+.topic-tag.t-credit { background: var(--accent-light); color: var(--accent); border-color: var(--accent-light); }
+.topic-tag.t-special { background: var(--purple-light); color: var(--purple); border-color: var(--purple-light); }
+.topic-tag.t-acc { background: var(--warn-light); color: var(--warn); border-color: var(--warn-light); }
+.topic-tag.t-trans { background: var(--pink-light); color: var(--pink); border-color: var(--pink-light); }
+.topic-tag.t-anex { background: var(--teal-light); color: var(--teal); border-color: var(--teal-light); }
+.topic-arrow {
+  color: var(--text-muted);
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: transform .15s;
+}
+.topic-link:hover .topic-arrow { color: var(--primary); transform: translate(2px, -2px); }
+
+/* Ler livro completo */
+.read-book-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: var(--primary-light);
+  border-radius: 6px;
+}
+.read-book-link:hover { background: var(--primary); color: white; }
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.footer a { color: var(--primary); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* Print */
+@media print {
+  .toolbar, .sidebar, .footer, .topic-arrow { display: none !important; }
+  .layout { grid-template-columns: 1fr; }
+  .book-section, .topic-link { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  .book-body { display: block !important; }
+  .book-section.open .book-body { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">Reforma Tributária • Regulamento</span>
+    <h1>Decreto nº 12.955, de 29 de abril de 2026</h1>
+    <p class="subtitle">Sumário interativo do Regulamento da CBS — Contribuição Social sobre Bens e Serviços, instituída pela LC nº 214/2025. <strong>Clique em qualquer item</strong> para abrir o trecho correspondente do texto oficial publicado no portal do Planalto.</p>
+    <a class="hero-cta" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm" target="_blank" rel="noopener">📖 Abrir o decreto completo no Planalto ↗</a>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">620</span><span class="stat-label">artigos</span></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">anexos</span></div>
+      <div class="stat"><span class="stat-num">15</span><span class="stat-label">grandes temas</span></div>
+      <div class="stat"><span class="stat-num">30/04/2026</span><span class="stat-label">publicação no DOU</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" class="search-input" placeholder="Buscar tópico (ex: split payment, cooperativa, ZFM, crédito)…" />
+    </div>
+    <div class="filters" id="filterChips">
+      <span class="chip active" data-filter="all">Todos</span>
+      <span class="chip" data-filter="core">Núcleo</span>
+      <span class="chip" data-filter="credit">Créditos</span>
+      <span class="chip" data-filter="special">Regimes</span>
+      <span class="chip" data-filter="acc">Acessórias</span>
+      <span class="chip" data-filter="trans">Transição</span>
+      <span class="chip" data-filter="anex">Anexos</span>
+    </div>
+    <button class="btn" id="expandAll">Expandir tudo</button>
+    <button class="btn" id="collapseAll">Recolher tudo</button>
+  </div>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="banner">
+        <strong>📌 Como usar:</strong> cada item desta lista é um link clicável. Ao clicar, o trecho oficial do decreto abre em uma nova aba do site do Planalto.
+      </div>
+      <h3>Índice</h3>
+      <ul class="toc-list" id="tocList"></ul>
+    </aside>
+
+    <main class="content" id="mainContent">
+
+      <!-- 1 -->
+      <section class="book-section open" data-color="primary" data-tag="core" id="sec-1">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">📘</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Livro I — Parte Geral</div>
+            <div class="book-title">Disposições Preliminares e Conceitos Fundamentais</div>
+            <div class="book-meta">Definições, objeto e abrangência do regulamento</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art1" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art1" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 1º</span>
+              <div class="topic-info">
+                <div class="topic-title">Objeto do regulamento e fundamentação na LC 214/2025</div>
+                <div class="topic-desc">Estabelece que a CBS, prevista no art. 195, V, da CF, é regida por este Regulamento.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art2" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 2º</span>
+              <div class="topic-info">
+                <div class="topic-title">Definições: operações, fornecedor, adquirente, créditos</div>
+                <div class="topic-desc">Conceitos fundamentais para todo o regulamento.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art3" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 3º</span>
+              <div class="topic-info">
+                <div class="topic-title">Nomenclaturas adotadas (NCM/SH e NBS)</div>
+                <div class="topic-desc">Bases técnicas para classificação fiscal de bens e serviços.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="book-section" data-color="primary" data-tag="core" id="sec-2">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">⚖️</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Hipótese de Incidência</div>
+            <div class="book-title">Fato Gerador, Local e Momento da Operação</div>
+            <div class="book-meta">Quando, onde e por que a CBS é devida</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art4" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art4" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 4º</span>
+              <div class="topic-info">
+                <div class="topic-title">Hipóteses de incidência e operações alcançadas</div>
+                <div class="topic-desc">Vendas, prestações, locações, licenciamentos, cessões e arrendamentos.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art5" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 5º+</span>
+              <div class="topic-info">
+                <div class="topic-title">Equiparações: bonificações, brindes, amostras e similares</div>
+                <div class="topic-desc">Operações sem contraprestação direta tratadas como fato gerador.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art10" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 10+</span>
+              <div class="topic-info">
+                <div class="topic-title">Momento de ocorrência do fato gerador</div>
+                <div class="topic-desc">Em regra, no fornecimento; regras para fornecimentos contínuos e em etapas.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art15" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 15+</span>
+              <div class="topic-info">
+                <div class="topic-title">Local da operação (regras de destino)</div>
+                <div class="topic-desc">Bens móveis, imóveis, serviços presenciais, digitais e telecom.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="book-section" data-color="accent" data-tag="core" id="sec-3">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">🛡️</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Não Incidência</div>
+            <div class="book-title">Imunidades, Não Incidência e Isenções</div>
+            <div class="book-meta">Operações fora do alcance da CBS</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art20" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art20" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 20+</span>
+              <div class="topic-info">
+                <div class="topic-title">Imunidades constitucionais</div>
+                <div class="topic-desc">Exportações, poder público, entidades religiosas, partidos, sindicatos, livros e periódicos.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art25" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 25+</span>
+              <div class="topic-info">
+                <div class="topic-title">Hipóteses de não incidência</div>
+                <div class="topic-desc">Transferências entre estabelecimentos do mesmo contribuinte, participações societárias, doações sem contraprestação.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art30" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 30+</span>
+              <div class="topic-info">
+                <div class="topic-title">Isenções, suspensões e alíquota zero</div>
+                <div class="topic-desc">Hipóteses pontuais previstas em lei complementar.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="book-section" data-color="accent" data-tag="core" id="sec-4">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">📐</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Quantificação</div>
+            <div class="book-title">Base de Cálculo e Alíquotas</div>
+            <div class="book-meta">Como o valor do tributo é determinado</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art40" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art40" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 40+</span>
+              <div class="topic-info">
+                <div class="topic-title">Base de cálculo: regra geral e ajustes</div>
+                <div class="topic-desc">Valor da operação; inclusões (juros, multas, encargos, seguros) e exclusões (descontos incondicionais).</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art55" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 55+</span>
+              <div class="topic-info">
+                <div class="topic-title">Operações entre partes relacionadas</div>
+                <div class="topic-desc">Ajustes na base de cálculo em operações sem condições de mercado.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art60" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 60+</span>
+              <div class="topic-info">
+                <div class="topic-title">Alíquotas: padrão, reduzidas e zero</div>
+                <div class="topic-desc">Alíquota de referência; reduções de 60% e 30%; cesta básica.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="book-section" data-color="primary" data-tag="core" id="sec-5">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">👥</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Sujeição Passiva</div>
+            <div class="book-title">Contribuintes, Responsáveis e Plataformas Digitais</div>
+            <div class="book-meta">Quem deve recolher o tributo</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art70" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art70" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 70+</span>
+              <div class="topic-info">
+                <div class="topic-title">Contribuintes ordinários (PF e PJ)</div>
+                <div class="topic-desc">Quem realiza habitual e profissionalmente operações com bens e serviços.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art80" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 80+</span>
+              <div class="topic-info">
+                <div class="topic-title">Importador, adquirente e responsáveis solidários</div>
+                <div class="topic-desc">Sujeição passiva na importação e hipóteses de solidariedade.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="core" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art90" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 90+</span>
+              <div class="topic-info">
+                <div class="topic-title">Plataformas digitais como responsáveis</div>
+                <div class="topic-desc">Recolhimento da CBS em operações intermediadas, especialmente de fornecedores não residentes.</div>
+              </div>
+              <span class="topic-tag t-core">Núcleo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="book-section" data-color="accent" data-tag="credit" id="sec-6">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">🔄</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Não Cumulatividade</div>
+            <div class="book-title">Apropriação e Utilização de Créditos</div>
+            <div class="book-meta">Mecanismo de creditamento amplo</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art100" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="credit" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art100" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 100+</span>
+              <div class="topic-info">
+                <div class="topic-title">Direito ao crédito (não cumulatividade ampla)</div>
+                <div class="topic-desc">Crédito da CBS efetivamente paga; vinculação ao recolhimento na etapa anterior.</div>
+              </div>
+              <span class="topic-tag t-credit">Créditos</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="credit" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art115" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 115+</span>
+              <div class="topic-info">
+                <div class="topic-title">Vedações ao crédito</div>
+                <div class="topic-desc">Bens e serviços de uso e consumo pessoal; operações não tributadas (com exceções).</div>
+              </div>
+              <span class="topic-tag t-credit">Créditos</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="credit" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art125" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 125+</span>
+              <div class="topic-info">
+                <div class="topic-title">Compensação de créditos com débitos</div>
+                <div class="topic-desc">Saldo credor primeiro abate débitos do mesmo período.</div>
+              </div>
+              <span class="topic-tag t-credit">Créditos</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="book-section" data-color="accent" data-tag="credit" id="sec-7">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">💰</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Devolução</div>
+            <div class="book-title">Ressarcimento de Saldos Credores</div>
+            <div class="book-meta">Prazos agressivos para devolução em dinheiro</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art140" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="credit" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art140" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 140+</span>
+              <div class="topic-info">
+                <div class="topic-title">Hipóteses e prazos de ressarcimento</div>
+                <div class="topic-desc">Até 30 dias (programa de conformidade); até 60 dias em demais hipóteses.</div>
+              </div>
+              <span class="topic-tag t-credit">Créditos</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="credit" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art150" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 150+</span>
+              <div class="topic-info">
+                <div class="topic-title">Programas de conformidade tributária</div>
+                <div class="topic-desc">Critérios para classificação que permite devolução mais célere.</div>
+              </div>
+              <span class="topic-tag t-credit">Créditos</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="credit" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art160" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 160+</span>
+              <div class="topic-info">
+                <div class="topic-title">Devolução a exportadores e regimes diferenciados</div>
+                <div class="topic-desc">Tratamento ágil para acúmulo de créditos.</div>
+              </div>
+              <span class="topic-tag t-credit">Créditos</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="book-section" data-color="primary" data-tag="acc" id="sec-8">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">📋</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Apuração e Recolhimento</div>
+            <div class="book-title">Modalidades de Apuração, Pagamento e Split Payment</div>
+            <div class="book-meta">Operacionalização do recolhimento</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art175" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art175" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 175+</span>
+              <div class="topic-info">
+                <div class="topic-title">Período de apuração e prazos de pagamento</div>
+                <div class="topic-desc">Apuração mensal; formas de extinção do débito.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art185" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 185+</span>
+              <div class="topic-info">
+                <div class="topic-title">Split payment (recolhimento na liquidação financeira)</div>
+                <div class="topic-desc">Segregação automática do tributo pelos prestadores de serviço de pagamento.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art200" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 200+</span>
+              <div class="topic-info">
+                <div class="topic-title">Modalidades especiais de extinção</div>
+                <div class="topic-desc">Retenção pelo adquirente, recolhimento pelo importador, plataformas.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section class="book-section" data-color="warn" data-tag="acc" id="sec-9">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">🧾</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Documentos Fiscais</div>
+            <div class="book-title">Documentos Fiscais Eletrônicos e Obrigações Acessórias</div>
+            <div class="book-meta">Padrões e deveres instrumentais</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art215" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art215" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 215+</span>
+              <div class="topic-info">
+                <div class="topic-title">Documentos fiscais eletrônicos da CBS/IBS</div>
+                <div class="topic-desc">Padrão único para CBS e IBS, obrigatoriedade de emissão e leiautes.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art230" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 230+</span>
+              <div class="topic-info">
+                <div class="topic-title">Cadastros e habilitação de contribuintes</div>
+                <div class="topic-desc">Cadastro nacional unificado e regras de manutenção.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art245" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 245+</span>
+              <div class="topic-info">
+                <div class="topic-title">Escrituração e declarações periódicas</div>
+                <div class="topic-desc">Integração com a RFB e o Comitê Gestor do IBS.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="book-section" data-color="purple" data-tag="special" id="sec-10">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">⭐</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Regimes Diferenciados</div>
+            <div class="book-title">Setores com Tratamento Diferenciado (alíquotas reduzidas)</div>
+            <div class="book-meta">Saúde, educação, transporte coletivo, cesta básica e cashback</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art260" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art260" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 260+</span>
+              <div class="topic-info">
+                <div class="topic-title">Redução de 60% — saúde, educação, transporte e mais</div>
+                <div class="topic-desc">Medicamentos, dispositivos médicos, alimentos, produtos de higiene, cultura.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art275" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 275+</span>
+              <div class="topic-info">
+                <div class="topic-title">Redução de 30% — profissionais liberais regulamentados</div>
+                <div class="topic-desc">Serviços de profissões intelectuais regulamentadas.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art280" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 280+</span>
+              <div class="topic-info">
+                <div class="topic-title">Cesta Básica Nacional (alíquota zero)</div>
+                <div class="topic-desc">Lista de produtos por NCM com alíquota zero.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art290" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 290+</span>
+              <div class="topic-info">
+                <div class="topic-title">Cashback (devolução para famílias de baixa renda)</div>
+                <div class="topic-desc">Energia, gás, água, esgoto, telecom e cesta básica estendida.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="book-section" data-color="purple" data-tag="special" id="sec-11">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">🏗️</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Regimes Específicos</div>
+            <div class="book-title">Setores com Regras Próprias de Apuração</div>
+            <div class="book-meta">Combustíveis, financeiros, planos de saúde, imóveis e mais</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art305" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art305" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 305+</span>
+              <div class="topic-info">
+                <div class="topic-title">Combustíveis (regime monofásico)</div>
+                <div class="topic-desc">Alíquotas ad rem e creditamento ao adquirente.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art320" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 320+</span>
+              <div class="topic-info">
+                <div class="topic-title">Serviços financeiros, seguros, capitalização e previdência</div>
+                <div class="topic-desc">Base por margem e alíquotas próprias.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art345" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 345+</span>
+              <div class="topic-info">
+                <div class="topic-title">Planos de assistência à saúde</div>
+                <div class="topic-desc">Tributação sobre receitas das operadoras com exclusão de despesas com prestadores.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art360" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 360+</span>
+              <div class="topic-info">
+                <div class="topic-title">Operações imobiliárias</div>
+                <div class="topic-desc">Compra, venda, locação, arrendamento e construção; redutores de base.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art380" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 380+</span>
+              <div class="topic-info">
+                <div class="topic-title">Cooperativas</div>
+                <div class="topic-desc">Regime opcional para atos cooperativos.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art395" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 395+</span>
+              <div class="topic-info">
+                <div class="topic-title">Bares, restaurantes, hotelaria e turismo</div>
+                <div class="topic-desc">Hotéis, parques, agências de viagem e turismo.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art410" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 410+</span>
+              <div class="topic-info">
+                <div class="topic-title">Transporte de passageiros e missões diplomáticas</div>
+                <div class="topic-desc">Transporte coletivo, aéreo e regras para missões diplomáticas.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art425" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 425+</span>
+              <div class="topic-info">
+                <div class="topic-title">Compras governamentais</div>
+                <div class="topic-desc">Tratamento da CBS nas aquisições da União, estados, DF e municípios.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art440" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 440+</span>
+              <div class="topic-info">
+                <div class="topic-title">Zona Franca de Manaus e Áreas de Livre Comércio</div>
+                <div class="topic-desc">Manutenção da competitividade; crédito presumido.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art455" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 455+</span>
+              <div class="topic-info">
+                <div class="topic-title">Imposto Seletivo (interface com a CBS)</div>
+                <div class="topic-desc">Tratamento do IS na base de cálculo da CBS.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="book-section" data-color="purple" data-tag="special" id="sec-12">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">🌐</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Operações Internacionais</div>
+            <div class="book-title">Importação e Exportação de Bens e Serviços</div>
+            <div class="book-meta">Tratamento da CBS no comércio exterior</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art470" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art470" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 470+</span>
+              <div class="topic-info">
+                <div class="topic-title">Importação de bens materiais e imateriais</div>
+                <div class="topic-desc">Incidência, momento, base e responsável; regimes aduaneiros especiais.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art485" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 485+</span>
+              <div class="topic-info">
+                <div class="topic-title">Exportação (imunidade e manutenção de créditos)</div>
+                <div class="topic-desc">Ressarcimento ágil para exportadores.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="special" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art495" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 495+</span>
+              <div class="topic-info">
+                <div class="topic-title">Bens e serviços digitais transfronteiriços</div>
+                <div class="topic-desc">Plataformas e bens digitais.</div>
+              </div>
+              <span class="topic-tag t-special">Regimes</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section class="book-section" data-color="warn" data-tag="acc" id="sec-13">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">🔍</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Fiscalização e Penalidades</div>
+            <div class="book-title">Administração Tributária, Lançamento e Penalidades</div>
+            <div class="book-meta">Procedimentos e sanções</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art510" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art510" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 510+</span>
+              <div class="topic-info">
+                <div class="topic-title">Lançamento, decadência e prescrição</div>
+                <div class="topic-desc">Modalidades, prazos e revisão de ofício.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art525" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 525+</span>
+              <div class="topic-info">
+                <div class="topic-title">Multas e juros</div>
+                <div class="topic-desc">Sanções por descumprimento principal e acessório.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="acc" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art540" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 540+</span>
+              <div class="topic-info">
+                <div class="topic-title">Processo administrativo fiscal</div>
+                <div class="topic-desc">Discussão da CBS e integração com o IBS.</div>
+              </div>
+              <span class="topic-tag t-acc">Acessórias</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 14 -->
+      <section class="book-section" data-color="pink" data-tag="trans" id="sec-14">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">🕒</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Transição</div>
+            <div class="book-title">Regras de Transição (2026 – 2032)</div>
+            <div class="book-meta">Convivência com PIS/Cofins, IPI, ICMS e ISS</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art560" target="_blank" rel="noopener">📖 Ler este livro no decreto ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="trans" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art560" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 560+</span>
+              <div class="topic-info">
+                <div class="topic-title">Período de teste em 2026</div>
+                <div class="topic-desc">Cobrança simbólica com obrigações acessórias plenas.</div>
+              </div>
+              <span class="topic-tag t-trans">Transição</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="trans" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art575" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 575+</span>
+              <div class="topic-info">
+                <div class="topic-title">Substituição do PIS/Cofins (a partir de 2027)</div>
+                <div class="topic-desc">Extinção do PIS e da Cofins; substituição integral pela CBS.</div>
+              </div>
+              <span class="topic-tag t-trans">Transição</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="trans" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art590" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 590+</span>
+              <div class="topic-info">
+                <div class="topic-title">Aproveitamento de créditos remanescentes do PIS/Cofins</div>
+                <div class="topic-desc">Prazos e condições para créditos pré-existentes.</div>
+              </div>
+              <span class="topic-tag t-trans">Transição</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="trans" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm#art605" target="_blank" rel="noopener">
+              <span class="topic-marker">Art. 605+</span>
+              <div class="topic-info">
+                <div class="topic-title">Convivência com IPI, ICMS e ISS</div>
+                <div class="topic-desc">Compatibilização durante a transição e regras antielisão.</div>
+              </div>
+              <span class="topic-tag t-trans">Transição</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 15 -->
+      <section class="book-section" data-color="teal" data-tag="anex" id="sec-15">
+        <div class="book-header" data-toggle>
+          <div class="book-icon">📎</div>
+          <div class="book-info">
+            <div class="book-eyebrow">Anexos</div>
+            <div class="book-title">Anexos do Decreto (5 listas técnicas)</div>
+            <div class="book-meta">Tabelas, NCMs e taxas de depreciação</div>
+          </div>
+          <div class="book-toggle">▾</div>
+        </div>
+        <div class="book-body">
+          <a class="read-book-link" href="https://www.normaslegais.com.br/legislacao/anexos-decreto-12955-2026.htm" target="_blank" rel="noopener">📖 Abrir os anexos ↗</a>
+          <ul class="topic-list">
+            <li><a class="topic-link" data-tag="anex" href="https://www.normaslegais.com.br/legislacao/anexos-decreto-12955-2026.htm" target="_blank" rel="noopener">
+              <span class="topic-marker">Anexo I</span>
+              <div class="topic-info">
+                <div class="topic-title">Cesta Básica Nacional de Alimentos (alíquota zero)</div>
+                <div class="topic-desc">Lista por NCM dos bens com alíquota zero.</div>
+              </div>
+              <span class="topic-tag t-anex">Anexo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="anex" href="https://www.normaslegais.com.br/legislacao/anexos-decreto-12955-2026.htm" target="_blank" rel="noopener">
+              <span class="topic-marker">Anexo II</span>
+              <div class="topic-info">
+                <div class="topic-title">Bens e serviços com redução de 60%</div>
+                <div class="topic-desc">Lista organizada por setor (saúde, educação, transporte etc.).</div>
+              </div>
+              <span class="topic-tag t-anex">Anexo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="anex" href="https://www.normaslegais.com.br/legislacao/anexos-decreto-12955-2026.htm" target="_blank" rel="noopener">
+              <span class="topic-marker">Anexo III</span>
+              <div class="topic-info">
+                <div class="topic-title">Dispositivos médicos, medicamentos e itens de acessibilidade</div>
+                <div class="topic-desc">Listas específicas por NCM.</div>
+              </div>
+              <span class="topic-tag t-anex">Anexo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="anex" href="https://www.normaslegais.com.br/legislacao/anexos-decreto-12955-2026.htm" target="_blank" rel="noopener">
+              <span class="topic-marker">Anexo IV</span>
+              <div class="topic-info">
+                <div class="topic-title">Insumos e produtos agropecuários</div>
+                <div class="topic-desc">Hortícolas, frutícolas, ovos e demais com tratamento diferenciado.</div>
+              </div>
+              <span class="topic-tag t-anex">Anexo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+            <li><a class="topic-link" data-tag="anex" href="https://www.normaslegais.com.br/legislacao/anexos-decreto-12955-2026.htm" target="_blank" rel="noopener">
+              <span class="topic-marker">Anexo V</span>
+              <div class="topic-info">
+                <div class="topic-title">Taxas anuais de depreciação para créditos sobre ativo fixo</div>
+                <div class="topic-desc">Tabela aplicada na apuração de créditos sobre o imobilizado.</div>
+              </div>
+              <span class="topic-tag t-anex">Anexo</span>
+              <span class="topic-arrow">↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>Os links abrem o Decreto nº 12.955/2026 no portal do Planalto. As âncoras (<code>#artN</code>) levam o navegador diretamente ao artigo correspondente. Os anexos são exibidos a partir de fontes auxiliares para facilitar a leitura.</p>
+    <p>
+      Fontes oficiais:
+      <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm" target="_blank" rel="noopener">Planalto</a> ·
+      <a href="https://www.in.gov.br/en/web/dou" target="_blank" rel="noopener">DOU</a> ·
+      <a href="https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12955-29-abril-2026-799019-publicacaooriginal-179077-pe.html" target="_blank" rel="noopener">Câmara dos Deputados</a> ·
+      <a href="https://www.normaslegais.com.br/legislacao/anexos-decreto-12955-2026.htm" target="_blank" rel="noopener">Anexos</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const sections = Array.from(document.querySelectorAll('.book-section'));
+  const tocList = document.getElementById('tocList');
+  const searchInput = document.getElementById('searchInput');
+  const filterChips = document.querySelectorAll('#filterChips .chip');
+  const expandAllBtn = document.getElementById('expandAll');
+  const collapseAllBtn = document.getElementById('collapseAll');
+  let currentFilter = 'all';
+
+  // Build TOC
+  sections.forEach((sec, idx) => {
+    const title = sec.querySelector('.book-title').textContent;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + sec.id;
+    a.dataset.target = sec.id;
+    a.innerHTML = '<span class="toc-num">' + String(idx + 1).padStart(2, '0') + '</span>' + title;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(sec.id);
+      if (!target.classList.contains('open')) target.classList.add('open');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
+
+  // Toggle book sections (header click)
+  document.addEventListener('click', (e) => {
+    const head = e.target.closest('[data-toggle]');
+    if (!head) return;
+    // Only toggle book section, not topic links
+    if (e.target.closest('.topic-link') || e.target.closest('.read-book-link')) return;
+    const parent = head.closest('.book-section');
+    if (parent) parent.classList.toggle('open');
+  });
+
+  // Search and filter
+  function applySearchAndFilter() {
+    const q = searchInput.value.trim().toLowerCase();
+    let visibleSecs = 0;
+    sections.forEach(sec => {
+      const tag = sec.dataset.tag;
+      const tagOk = (currentFilter === 'all' || currentFilter === tag);
+      const topics = sec.querySelectorAll('.topic-link');
+      let anyTopicVisible = false;
+      topics.forEach(t => {
+        const text = t.textContent.toLowerCase();
+        const tTag = t.dataset.tag;
+        const tagMatch = (currentFilter === 'all' || currentFilter === tTag);
+        const textMatch = !q || text.includes(q);
+        const visible = tagMatch && textMatch;
+        t.classList.toggle('hidden', !visible);
+        if (visible) anyTopicVisible = true;
+      });
+      const headerText = sec.querySelector('.book-header').textContent.toLowerCase();
+      const headerMatch = !q || headerText.includes(q);
+      const sectionVisible = tagOk && (anyTopicVisible || headerMatch);
+      sec.classList.toggle('hidden', !sectionVisible);
+      if (sectionVisible) visibleSecs++;
+      if (q && sectionVisible) sec.classList.add('open');
+    });
+    if (!visibleSecs) {
+      if (!document.getElementById('emptyState')) {
+        const empty = document.createElement('div');
+        empty.id = 'emptyState';
+        empty.className = 'empty';
+        empty.innerHTML = '<p>Nenhum resultado encontrado para sua busca.</p>';
+        document.getElementById('mainContent').appendChild(empty);
+      }
+    } else {
+      const e = document.getElementById('emptyState');
+      if (e) e.remove();
+    }
+  }
+  searchInput.addEventListener('input', applySearchAndFilter);
+
+  // Filter chips
+  filterChips.forEach(c => {
+    c.addEventListener('click', () => {
+      filterChips.forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      currentFilter = c.dataset.filter;
+      applySearchAndFilter();
+    });
+  });
+
+  // Expand / collapse
+  expandAllBtn.addEventListener('click', () => {
+    sections.forEach(s => s.classList.add('open'));
+  });
+  collapseAllBtn.addEventListener('click', () => {
+    sections.forEach(s => s.classList.remove('open'));
+  });
+
+  // Highlight active section in TOC
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > 0.4) {
+        document.querySelectorAll('#tocList a').forEach(a => a.classList.remove('active'));
+        const link = document.querySelector('#tocList a[data-target="' + e.target.id + '"]');
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: [0.4] });
+  sections.forEach(s => obs.observe(s));
+})();
+</script>
+</body>
+</html>
